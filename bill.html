@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cozy Café - Bill</title>
+    <style>
+        body {
+    background-color: #121212;
+    background-image: url('bill.png'); /* Replace with your image path */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #E3CBA9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+}
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #1E1E1E;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(214,126,40,0.25);
+        }
+        h2 {
+            color: #D67E28;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: #fff;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #d67e28aa;
+        }
+        th {
+            background-color: #292929;
+            color: #D67E28;
+        }
+        .total-row {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .back-button {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .back-button a {
+            background-color: #D67E28;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .back-button a:hover {
+            background-color: #b25e18;
+        }
+        .customer-info {
+    margin-top: 20px;
+    background-color: #292929;
+    padding: 15px 20px;
+    border-radius: 10px;
+    color: #fff3e3;
+}
+.customer-info h3 {
+    color: #d67e28;
+    margin-top: 0;
+}
+
+    </style>
+</head>
+<body>
+    <div class="customer-info">
+    <h3>Customer Details</h3>
+    <p><strong>Name:</strong> <span id="custName"></span></p>
+    <p><strong>Phone:</strong> <span id="custPhone"></span></p>
+    <p><strong>Address:</strong> <span id="custAddress"></span></p>
+</div>
+
+    <div class="container">
+        <h2>Your Bill</h2>
+        <table id="billTable">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price (₹)</th>
+                    <th>Total (₹)</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="3">Grand Total</td>
+                    <td id="grandTotal">₹0.00</td>
+                </tr>
+            </tfoot>
+        </table>
+        <div class="back-button">
+            <a href="index.html">Return to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Load customer details
+const customer = JSON.parse(localStorage.getItem('customerDetails'));
+if (customer) {
+    document.getElementById('custName').textContent = customer.name;
+    document.getElementById('custPhone').textContent = customer.phone;
+    document.getElementById('custAddress').textContent = customer.address;
+}
+
+        // Load order from localStorage
+        const orderItems = JSON.parse(localStorage.getItem('orderItems') || '[]');
+        const tbody = document.querySelector('#billTable tbody');
+        const grandTotalEl = document.getElementById('grandTotal');
+
+        if (orderItems.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4">No items found in your bill.</td></tr>`;
+            grandTotalEl.textContent = '₹0.00';
+        } else {
+            let grandTotal = 0;
+            orderItems.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${item.quantity}</td>
+                    <td>₹${item.price.toFixed(2)}</td>
+                    <td>₹${item.total.toFixed(2)}</td>
+                `;
+                grandTotal += item.total;
+                tbody.appendChild(row);
+            });
+            grandTotalEl.textContent = `₹${grandTotal.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

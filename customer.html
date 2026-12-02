@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Details</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #E3CBA9;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #d67e28;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #d67e28;
+      color: white;
+      padding: 12px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Enter Your Details</h2>
+    <form id="customerForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required />
+
+      <label for="address">Delivery Address</label>
+      <textarea id="address" rows="3" required></textarea>
+
+      <label for="customerType">Customer Type:</label>
+      <select id="customerType" name="customerType" required>
+        <option value="regular">Regular</option>
+        <option value="vip">VIP</option>
+        <option value="new">New</option>
+      </select>
+
+      <button type="submit">Continue to Order</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('customerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      
+      // Collect form data
+      const customer = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        customerType: document.getElementById('customerType').value
+      };
+      
+      // Save customer data to localStorage
+      localStorage.setItem('customerDetails', JSON.stringify(customer));
+      
+      // Redirect to order page
+      window.location.href = 'order.html';  // Navigate to the order page
+    });
+  </script>
+</body>
+</html>

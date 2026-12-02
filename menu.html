@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="menu.css" />
+    <style>
+        body {
+            background-color: #1C1C1C;
+            color: #E3CBA9;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            display: flex; /* Use flexbox */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Full height of the viewport */
+            margin: 0; /* Remove default margin */
+        }
+        .menu-container {
+            max-width: 600px; /* Set a max width for the menu */
+            width: 100%; /* Allow it to be responsive */
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+        .menu-section {
+            margin: 20px 0;
+        }
+        .menu-title {
+            font-size: 24px;
+            border-bottom: 2px solid #E3CBA9;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        footer {
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container"> <!-- Added a container for the menu -->
+        <h1>MENU</h1>
+
+        <div class="menu-section">
+            <div class="menu-title">COFFEE</div>
+            <div class="menu-item"><span>Espresso</span><span>120</span></div>
+            <div class="menu-item"><span>Café Americano</span><span>150</span></div>
+            <div class="menu-item"><span>Latte</span><span>100</span></div>
+            <div class="menu-item"><span>Cappuccino</span><span>120</span></div>
+            <div class="menu-item"><span>Cold Brew</span><span>150</span></div>
+            <div class="menu-item"><span>Café Mocha</span><span>160</span></div>
+        </div>
+    
+        <div class="menu-section">
+            <div class="menu-title">NON COFFEE</div>
+            <div class="menu-item"><span>Hot Milk</span><span>100</span></div>
+            <div class="menu-item"><span>Hot Chocolate</span><span>150</span></div>
+            <div class="menu-item"><span>Strawberry Milk</span><span>160</span></div>
+            <div class="menu-item"><span>Soya Milk</span><span>160</span></div>
+            <div class="menu-item"><span>Almond Milk</span><span>180</span></div>
+        </div>
+    
+        <div class="menu-section">
+            <div class="menu-title">TEA</div>
+            <div class="menu-item"><span>Green Tea</span><span>90</span></div>
+            <div class="menu-item"><span>Best Grey Tea</span><span>120</span></div>
+            <div class="menu-item"><span>English Breakfast Tea</span><span>120</span></div>
+            <div class="menu-item"><span>Mint Tea</span><span>120</span></div>
+        </div>
+    
+        <div class="menu-section">
+            <div class="menu-title">FRESH JUICE</div>
+            <div class="menu-item"><span>Watermelon Juice</span><span>90</span></div>
+            <div class="menu-item"><span>Orange Juice</span><span>100</span></div>
+            <div class="menu-item"><span>Apple Juice</span><span>110</span></div>
+            <div class="menu-item"><span>Coconut Juice</span><span>120</span></div>
+        </div>
+    
+        <button class="order-button" onclick="location.href='order.html'">Place Your Order</button>
+    
+        <footer>
+            <p>cozy cafe, yelhanka, bangalore</p>
+            <p>5896714568</p>
+        </footer>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,194 @@
+/* Global styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff9f0;
+    color: #3a3a3a;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 15px;
+  }
+  
+  /* Header styles */
+  header {
+    background-color: #d67e28;
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 4px 8px rgb(214 126 40 / 0.5);
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 2rem;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    gap: 20px;
+    padding-left: 0;
+  }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+  }
+  nav ul li a:hover,
+  nav ul li a.active {
+    background-color: #b55e18;
+  }
+  
+  /* Main content styles */
+  main {
+    padding: 20px 0;
+  }
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .hero h2 {
+    font-size: 2.25rem;
+    color: #d57f29;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+  .btn {
+    background-color: #d67e28;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 20px;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+  }
+  .btn:hover {
+    background-color: #b25e18;
+  }
+  
+  /* Forms */
+  form {
+    max-width: 450px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  label {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    padding: 10px;
+    border: 1.5px solid #d67e28;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+  textarea {
+    resize: vertical;
+    font-family: inherit;
+  }
+  button[type="submit"] {
+    cursor: pointer;
+    background-color: #d67e28;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+  }
+  button[type="submit"]:hover {
+    background-color: #b25e18;
+  }
+  
+  /* Footer styles */
+  footer {
+    background-color: #d67e28;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  
+  /* Additional styles for login and register pages */
+  .login-container,
+  .register-container {
+    max-width: 400px;
+    margin: 30px auto 60px;
+    padding: 25px 30px;
+    box-shadow: 0 4px 12px rgb(214 126 40 / 0.25);
+    border-radius: 16px;
+    background-color: #fff9f0;
+  }
+  .login-container h2,
+  .register-container h2 {
+    margin-bottom: 24px;
+    color: #d67e28;
+    font-weight: 800;
+    text-align: center;
+    font-size: 1.8rem;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    border-color: #b25e18;
+    outline: none;
+  }
+  .message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .message.error {
+    color: #c22e2e;
+  }
+  .message.success {
+    color: #2e8b2e;
+  }
+  .nav-links {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #4b3b02;
+  }
+  .nav-links a {
+    color: #d67e28;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0 6px;
+    transition: color 0.3s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus {
+    color: #b25e18;
+    outline: none;
+  }
+  
+  

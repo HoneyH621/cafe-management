@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cozy Café - Order</title>
+    <style>
+        body {
+            background: url('moderncafehouse.webp') no-repeat center center fixed;
+            background-size: cover;
+            color: #E3CBA9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            backdrop-filter: brightness(0.5);
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        header {
+            background-color: #1E1E1E;
+            color: #E3CBA9;
+            padding: 15px 0;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-size: 2rem;
+            box-shadow: 0 4px 8px rgba(214,126,40,0.5);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding-left: 0;
+            margin: 10px 0 0 0;
+        }
+        nav ul li a {
+            color: #E3CBA9;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease;
+        }
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #b25e18;
+        }
+        main {
+            background-color: #1E1E1E;
+            border-radius: 16px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 14px rgba(214,126,40,0.25);
+            margin-top: 20px;
+        }
+        h2 {
+            color: #D67E28;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 10px;
+            border-bottom: 1px solid #d67e28aa;
+            font-size: 1.2rem;
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 6px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            border: 1.5px solid #d67e28;
+            color: #121212;
+        }
+        .order-summary {
+            margin-top: 25px;
+            background: #292929;
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: #fff3e3;
+        }
+        .order-summary h3 {
+            margin-top: 0;
+            font-weight: 700;
+            color: #d67e28;
+        }
+        .order-summary ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .order-summary li {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        .total {
+            font-weight: 900;
+            font-size: 1.3rem;
+            border-top: 2px solid #d67e28;
+            padding-top: 8px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background-color: #d67e28;
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            border-radius: 28px;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #b25e18;
+        }
+        footer {
+            background-color: #1E1E1E;
+            color: #D67E28;
+            text-align: center;
+            padding: 12px 0;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Cozy Café</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="order.html" class="active">Order</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main class="container">
+    <h2>Place Your Order</h2>
+    <form id="orderForm">
+        <!-- Menu items will be injected here -->
+    </form>
+    <button id="customerDetailsBtn" onclick="location.href='customer.html';">Proceed to Customer Details</button>
+    <section class="order-summary" aria-live="polite" aria-label="Order summary">
+        <h3>Your Order</h3>
+        <ul id="orderList">
+            <li>No items ordered yet.</li>
+        </ul>
+        <div class="total">
+            <span>Total:</span>
+            <span id="orderTotal">₹0.00</span>
+        </div>
+        <button id="clearOrderBtn" type="button" disabled>Clear Order</button>
+        <button id="placeOrderBtn" type="button">Place Order</button>
+    </section>
+</main>
+<footer>
+    <div class="container">&copy; 2024 Cozy Café. All rights reserved.</div>
+</footer>
+
+<script>
+(function() {
+    const menuItems = [
+        { id: 1, name: 'Espresso', price: 120, category: 'Coffee' },
+        { id: 2, name: 'Café Americano', price: 150, category: 'Coffee' },
+        { id: 3, name: 'Latte', price: 100, category: 'Coffee' },
+        { id: 4, name: 'Cappuccino', price: 120, category: 'Coffee' },
+        { id: 5, name: 'Cold Brew', price: 150, category: 'Coffee' },
+        { id: 6, name: 'Café Mocha', price: 160, category: 'Coffee' },
+        { id: 7, name: 'Hot Milk', price: 100, category: 'Non Coffee' },
+        { id: 8, name: 'Hot Chocolate', price: 150, category: 'Non Coffee' },
+        { id: 9, name: 'Strawberry Milk', price: 160, category: 'Non Coffee' },
+        { id: 10, name: 'Soya Milk', price: 160, category: 'Non Coffee' },
+        { id: 11, name: 'Almond Milk', price: 180, category: 'Non Coffee' },
+        { id: 12, name: 'Green Tea', price: 90, category: 'Tea' },
+        { id: 13, name: 'Best Grey Tea', price: 120, category: 'Tea' },
+        { id: 14, name: 'English Breakfast Tea', price: 120, category: 'Tea' },
+        { id: 15, name: 'Mint Tea', price: 120, category: 'Tea' },
+        { id: 16, name: 'Watermelon Juice', price: 90, category: 'Juice' },
+        { id: 17, name: 'Orange Juice', price: 160, category: 'Juice' },
+        { id: 18, name: 'Apple Juice', price: 120, category: 'Juice' },
+        { id: 19, name: 'Coconut Juice', price: 140, category: 'Juice' }
+    ];
+
+    const orderForm = document.getElementById('orderForm');
+    const orderList = document.getElementById('orderList');
+    const orderTotal = document.getElementById('orderTotal');
+    const clearOrderBtn = document.getElementById('clearOrderBtn');
+    const placeOrderBtn = document.getElementById('placeOrderBtn');
+
+    let order = {};
+
+    function renderMenu() {
+        const categories = [...new Set(menuItems.map(item => item.category))];
+        categories.forEach(category => {
+            const section = document.createElement('div');
+            section.style.marginBottom = '25px';
+            const title = document.createElement('h3');
+            title.textContent = category;
+            title.style.color = '#D67E28';
+            title.style.fontWeight = '700';
+            title.style.fontSize = '1.8rem';
+            title.style.marginBottom = '10px';
+            section.appendChild(title);
+            menuItems.filter(item => item.category === category).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'menu-item';
+                const label = document.createElement('label');
+                label.htmlFor = 'item-' + item.id;
+                label.textContent = `${item.name} - ₹${item.price.toFixed(2)}`;
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.id = 'item-' + item.id;
+                input.min = 0;
+                input.value = 0;
+                input.dataset.price = item.price;
+                input.dataset.id = item.id;
+                input.addEventListener('input', updateOrder);
+                div.appendChild(label);
+                div.appendChild(input);
+                section.appendChild(div);
+            });
+            orderForm.appendChild(section);
+        });
+    }
+
+    function updateOrder(e) {
+        const id = e.target.dataset.id;
+        const qty = parseInt(e.target.value, 10);
+        if (qty > 0) {
+            order[id] = qty;
+        } else {
+            delete order[id];
+        }
+        renderOrderSummary();
+    }
+
+    function renderOrderSummary() {
+        orderList.innerHTML = '';
+        if (Object.keys(order).length === 0) {
+            orderList.innerHTML = '<li>No items ordered yet.</li>';
+            clearOrderBtn.disabled = true;
+            orderTotal.textContent = '₹0.00';
+            return;
+        }
+        clearOrderBtn.disabled = false;
+        let total = 0;
+        Object.keys(order).forEach(id => {
+            const item = menuItems.find(i => i.id == id);
+            const qty = order[id];
+            const price = item.price * qty;
+            total += price;
+            const li = document.createElement('li');
+            li.textContent = `${item.name} x ${qty}`;
+            const priceSpan = document.createElement('span');
+            priceSpan.textContent = `₹${price.toFixed(2)}`;
+            li.appendChild(priceSpan);
+            orderList.appendChild(li);
+        });
+        orderTotal.textContent = `₹${total.toFixed(2)}`;
+    }
+
+    // Clear order
+    clearOrderBtn.addEventListener('click', () => {
+        order = {};
+        Array.from(orderForm.querySelectorAll('input[type="number"]')).forEach(input => {
+            input.value = 0;
+        });
+        renderOrderSummary();
+    });
+
+    // Place Order button
+    placeOrderBtn.addEventListener('click', () => {
+        if (Object.keys(order).length === 0) {
+            alert('Please add items to your order before proceeding.');
+            return;
+        }
+
+        const finalOrder = Object.keys(order).map(id => {
+            const item = menuItems.find(i => i.id == id);
+            return {
+                id: item.id,
+                name: item.name,
+                quantity: order[id],
+                price: item.price,
+                total: item.price * order[id]
+            };
+        });
+
+     fetch('submit_order.php', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(finalOrder)
+})
+
+.then(response => response.text()) // get raw text
+.then(text => {
+    console.log('Server response:', text); // helpful debug
+    if (!text.trim()) throw new Error('Empty response');
+    return JSON.parse(text);
+})
+.then(data => {
+    if (data.success) {
+        localStorage.setItem('orderItems', JSON.stringify(finalOrder));
+        window.location.href = 'bill.html';
+    } else {
+        alert('Failed to submit order: ' + data.message);
+    }
+})
+.catch(error => {
+    alert('Error submitting order: ' + error.message);
+});
+
+
+ });
+
+    // Initialize
+    renderMenu();
+    renderOrderSummary();
+})();
+</script>
+
+</body>
+</html>

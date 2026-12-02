@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cozy Café - Register</title>
+  <link rel="stylesheet" href="register.css" />
+  <style>
+    /* Additional styling to show navigation buttons below form */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .button-group a {
+      background-color: #d67e28;
+      color: white;
+      padding: 10px 20px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      min-width: 100px;
+      text-align: center;
+    }
+    .button-group a:hover,
+    .button-group a:focus {
+      background-color: #b25e18;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Cozy Café</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.html" class="active">Register</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="register-container">
+    <h2>Create an Account</h2>
+    <form id="registerForm" action="register.php" method="POST" novalidate>
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required minlength="3" />
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required minlength="6" />
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" />
+      </div>
+      <button type="submit">Add Account</button>
+    </form>
+    <div id="registerMessage" class="message" aria-live="polite"></div>
+    <div class="button-group">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <small>&copy; 2024 Cozy Café. All rights reserved.</small>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('registerForm');
+    const messageDiv = document.getElementById('registerMessage');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      messageDiv.textContent = '';
+      messageDiv.classList.remove('error', 'success');
+
+      const username = form.username.value.trim();
+      const email = form.email.value.trim();
+      const password = form.password.value;
+      const confirmPassword = form.confirmPassword.value;
+
+      if (username.length < 3) {
+        messageDiv.textContent = 'Username must be at least 3 characters.';
+        messageDiv.classList.add('error');
+        return;
+      }
+      if (!email.includes('@')) {
+        messageDiv.textContent = 'Please enter a valid email.';
+        messageDiv.classList.add('error');
+        return;
+      }
+      if (password.length < 6) {
+        messageDiv.textContent = 'Password must be at least 6 characters.';
+        messageDiv.classList.add('error');
+        return;
+      }
+      if (password !== confirmPassword) {
+        messageDiv.textContent = 'Passwords do not match.';
+        messageDiv.classList.add('error');
+        return;
+      }
+
+      messageDiv.textContent = 'Registration successful! You can now login.';
+      messageDiv.classList.add('success');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
+</content>
+</create_file>
+
+<create_file>
+<path>CafeManagementSystem/login.html</path>
+<content>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cozy Café - Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Additional styling to show navigation buttons below form */
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .button-group a {
+      background-color: #d67e28;
+      color: white;
+      padding: 10px 20px;
+      font-weight: 700;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+      min-width: 100px;
+      text-align: center;
+    }
+    .button-group a:hover,
+    .button-group a:focus {
+      background-color: #b25e18;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Cozy Café</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="login.html" class="active">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="login-container" aria-label="User login form">
+    <h2>Login to Your Account</h2>
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="loginUsername">Username or Email</label>
+        <input type="text" id="loginUsername" name="loginUsername" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="loginPassword" autocomplete="current-password" required minlength="6" />
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div id="loginMessage" class="message" aria-live="polite"></div>
+    <div class="button-group">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <small>&copy; 2024 Cozy Café. All rights reserved.</small>
+    </div>
+  </footer>
+  <script>
+    (function() {
+      const form = document.getElementById('loginForm');
+      const messageDiv = document.getElementById('loginMessage');
+
+      // Hardcoded demo user credentials
+      const demoUser = {
+        username: 'admin',
+        email: 'admin@cozycafe.com',
+        password: '123456'
+      };
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        messageDiv.textContent = '';
+        messageDiv.classList.remove('error', 'success');
+
+        const usernameOrEmail = form.loginUsername.value.trim();
+        const password = form.loginPassword.value;
+
+        if (!usernameOrEmail) {
+          messageDiv.textContent = 'Please enter your username or email.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        if (!password) {
+          messageDiv.textContent = 'Please enter your password.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        if (password.length < 6) {
+          messageDiv.textContent = 'Password must be at least 6 characters.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        if ((usernameOrEmail === demoUser.username || usernameOrEmail === demoUser.email) && password === demoUser.password) {
+          messageDiv.textContent = 'Login successful! Welcome back.';
+          messageDiv.classList.add('success');
+          form.reset();
+        } else {
+          messageDiv.textContent = 'Invalid username/email or password.';
+          messageDiv.classList.add('error');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+</content>
+</create_file>
+
+

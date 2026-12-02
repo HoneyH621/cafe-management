@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cozy Café - Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="login-container" aria-label="User  login form" style="margin-top:80px;">
+    <h2>Login to Your Account</h2>
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="loginUsername">Username or Email</label>
+        <input type="text" id="loginUsername" name="loginUsername" autocomplete="username" required />
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="loginPassword" autocomplete="current-password" required minlength="6" />
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div id="loginMessage" class="message" aria-live="polite"></div>
+    <div class="button-group">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <small>&copy; 2024 Cozy Café. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const form = document.getElementById('loginForm');
+      const messageDiv = document.getElementById('loginMessage');
+
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        messageDiv.textContent = '';
+        messageDiv.classList.remove('error', 'success');
+
+        const usernameOrEmail = form.loginUsername.value.trim();
+        const password = form.loginPassword.value;
+
+        if (!usernameOrEmail) {
+          messageDiv.textContent = 'Please enter your username or email.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        if (!password) {
+          messageDiv.textContent = 'Please enter your password.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        if (password.length < 6) {
+          messageDiv.textContent = 'Password must be at least 6 characters.';
+          messageDiv.classList.add('error');
+          return;
+        }
+
+        // Accept any username/email and password
+        messageDiv.textContent = `Welcome, ${usernameOrEmail}! Redirecting to menu page...`;
+        messageDiv.classList.add('success');
+        form.reset();
+
+        setTimeout(() => {
+          window.location.href = 'menu.html';
+        }, 1500);
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
